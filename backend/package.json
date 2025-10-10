@@ -1,4 +1,4 @@
-﻿{
+{
   "name": "grandt-rugby-backend",
   "version": "1.0.0",
   "description": "API del sistema Gran DT Rugby",
@@ -8,9 +8,10 @@
     "start": "node src/server.js"
   },
   "dependencies": {
-    "fastify": "^5.6.1",
     "@fastify/cors": "^10.0.0",
-    "pg": "^8.11.3",
-    "csv-parse": "^5.5.2"
+    "@fastify/multipart": "^9.2.1",
+    "csv-parse": "^5.6.0",
+    "fastify": "^5.6.1",
+    "pg": "^8.11.3"
   }
 }

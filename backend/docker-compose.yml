@@ -1,0 +1,28 @@
+﻿services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: rugby_admin
+      POSTGRES_PASSWORD: rugby_pass
+      POSTGRES_DB: grandt_rugby
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    build: .
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgres://rugby_admin:rugby_pass@db:5432/grandt_rugby
+    ports:
+      - "3000:3000"
+    # Montamos el proyecto, pero preservamos node_modules del contenedor
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: npm start
+
+volumes:
+  pgdata:
